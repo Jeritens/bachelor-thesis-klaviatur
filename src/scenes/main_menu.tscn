@@ -1,0 +1,245 @@
+[gd_scene load_steps=9 format=3 uid="uid://cwv18ky7edthb"]
+
+[ext_resource type="Script" uid="uid://dvfjnj2muv6p5" path="res://src/scenes/scale_note_button.gd" id="1_fu7sn"]
+[ext_resource type="Script" uid="uid://bt3w8lkm1h8g7" path="res://src/scenes/main_menu.gd" id="1_jix8l"]
+[ext_resource type="Texture2D" uid="uid://dfol7ttsrk6lk" path="res://assets/menu_background.png" id="2_chlrs"]
+[ext_resource type="Script" uid="uid://csi15yv7xuder" path="res://src/scenes/scale_type_button.gd" id="2_jix8l"]
+[ext_resource type="Script" uid="uid://emxyvnvd34gm" path="res://src/scenes/scale_tempo_button.gd" id="3_glbon"]
+[ext_resource type="AudioStream" uid="uid://bp5i4qwa1brt7" path="res://assets/menu_music.mp3" id="5_kp3xf"]
+[ext_resource type="PackedScene" uid="uid://ch7fpny74henp" path="res://src/scenes/score_screen.tscn" id="6_yrdre"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kp3xf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jix8l")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -31.0
+texture = ExtResource("2_chlrs")
+
+[node name="TabContainer" type="TabContainer" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+current_tab = 0
+clip_tabs = false
+tabs_visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="CenterContainer" type="CenterContainer" parent="TabContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "Scale Caster"
+
+[node name="Score" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Highscore" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CenterContainer2" type="CenterContainer" parent="TabContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Label" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer2/HBoxContainer"]
+layout_mode = 2
+text = "Scale:"
+
+[node name="ScaleNoteButton" type="OptionButton" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+script = ExtResource("1_fu7sn")
+
+[node name="ScaleTypeButton" type="OptionButton" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/outline_size = 1
+script = ExtResource("2_jix8l")
+
+[node name="Label3" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer2/HBoxContainer"]
+layout_mode = 2
+text = "Tempo:"
+
+[node name="ScaleTempoButton" type="OptionButton" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/outline_size = 1
+script = ExtResource("3_glbon")
+
+[node name="CenterContainer3" type="CenterContainer" parent="TabContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer3"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7631484, 0.9324495, 0.71189404, 1)
+text = "Play"
+
+[node name="CenterContainer4" type="CenterContainer" parent="TabContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4"]
+layout_mode = 2
+
+[node name="Input" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Input"
+
+[node name="InputOptionButton" type="OptionButton" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer"]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "MIDI"
+popup/item_0/id = 0
+popup/item_1/text = "Mic"
+popup/item_1/id = 1
+popup/item_2/text = "Keyboard (dev)"
+popup/item_2/id = 2
+
+[node name="Input Check" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer"]
+layout_mode = 2
+text = "Input Check:"
+
+[node name="VSeparator" type="VSeparator" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_kp3xf")
+
+[node name="MicSettings" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Mic Settings"
+
+[node name="MicThreshold" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer"]
+layout_mode = 2
+text = "Mic Threshold:"
+
+[node name="HSlider" type="HSlider" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+min_value = -60.0
+max_value = 0.0
+step = 0.1
+value = -40.0
+
+[node name="MicSettings2" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer"]
+layout_mode = 2
+text = "Octave Range:"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="FromLabel" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+text = "From: "
+
+[node name="OctaveFrom" type="OptionButton" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 0
+item_count = 4
+popup/item_0/text = "1"
+popup/item_0/id = 0
+popup/item_1/text = "2"
+popup/item_1/id = 0
+popup/item_2/text = "3"
+popup/item_2/id = 0
+popup/item_3/text = "4"
+popup/item_3/id = 0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="ToLabel" type="Label" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/VBoxContainer2/HBoxContainer2"]
+layout_mode = 2
+text = "To:"
+
+[node name="OctaveTo" type="OptionButton" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/VBoxContainer2/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 3
+item_count = 4
+popup/item_0/text = "5"
+popup/item_0/id = 0
+popup/item_1/text = "6"
+popup/item_1/id = 0
+popup/item_2/text = "7"
+popup/item_2/id = 0
+popup/item_3/text = "8"
+popup/item_3/id = 0
+
+[node name="CenterContainer5" type="CenterContainer" parent="TabContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer5"]
+layout_mode = 2
+
+[node name="Stats" type="Button" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer5/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7815865, 0.8929539, 0.9731379, 1)
+text = "Check Highscores"
+
+[node name="Quit" type="Button" parent="TabContainer/MarginContainer/VBoxContainer/CenterContainer5/HBoxContainer"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95332783, 0.49613965, 0.46465892, 1)
+text = "Quit
+"
+
+[node name="ScoreScreen" parent="TabContainer" instance=ExtResource("6_yrdre")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_kp3xf")
+volume_db = -5.725
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="TabContainer/MarginContainer/VBoxContainer/CenterContainer3/Button" to="." method="_on_button_pressed"]
+[connection signal="item_selected" from="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/InputOptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="value_changed" from="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="item_selected" from="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/VBoxContainer2/HBoxContainer/OctaveFrom" to="." method="_on_octave_from_item_selected"]
+[connection signal="item_selected" from="TabContainer/MarginContainer/VBoxContainer/CenterContainer4/VBoxContainer/VBoxContainer2/HBoxContainer2/OctaveTo" to="." method="_on_octave_to_item_selected"]
+[connection signal="pressed" from="TabContainer/MarginContainer/VBoxContainer/CenterContainer5/HBoxContainer/Stats" to="." method="_on_stats_pressed"]
+[connection signal="pressed" from="TabContainer/MarginContainer/VBoxContainer/CenterContainer5/HBoxContainer/Quit" to="." method="_on_quit_pressed"]

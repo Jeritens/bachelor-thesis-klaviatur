@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwbxmkucqn4wd"]
+
+[ext_resource type="Script" uid="uid://clc2kfm6pewtt" path="res://src/enemy_spawner.gd" id="1_ewhtn"]
+
+[node name="EnemySpawner" type="Node2D"]
+script = ExtResource("1_ewhtn")
+
+[node name="RightTop" type="Marker2D" parent="." groups=["right", "spawn"]]
+position = Vector2(1936, 4)
+
+[node name="Right" type="Marker2D" parent="." groups=["right", "spawn"]]
+position = Vector2(1942, 526)
+
+[node name="RightBot" type="Marker2D" parent="." groups=["right", "spawn"]]
+position = Vector2(1947, 1044)
+
+[node name="LeftTop" type="Marker2D" parent="." groups=["left", "spawn"]]
+position = Vector2(-50, 13)
+
+[node name="Left" type="Marker2D" parent="." groups=["left", "spawn"]]
+position = Vector2(-21, 511)
+
+[node name="LeftBot" type="Marker2D" parent="." groups=["left", "spawn"]]
+position = Vector2(-39, 1024)

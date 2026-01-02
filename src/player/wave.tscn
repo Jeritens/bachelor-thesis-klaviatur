@@ -1,0 +1,80 @@
+[gd_scene load_steps=8 format=3 uid="uid://df46vkwue5ecw"]
+
+[ext_resource type="Script" uid="uid://cynk1bukon43d" path="res://src/player/wave.gd" id="1_p82pk"]
+[ext_resource type="Texture2D" uid="uid://ct706u8f2ey84" path="res://assets/spells/wave_icon.png" id="2_awni6"]
+[ext_resource type="AudioStream" uid="uid://bbgk2pibomc4q" path="res://assets/wave.mp3" id="3_bauuf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nbm0t"]
+radius = 100.0
+
+[sub_resource type="Animation" id="Animation_bauuf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spell/Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_awni6"]
+resource_name = "wave_animation"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spell/Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.283185307179586]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qjd3f"]
+_data = {
+&"RESET": SubResource("Animation_bauuf"),
+&"wave_animation": SubResource("Animation_awni6")
+}
+
+[node name="Wave" type="Node2D"]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_p82pk")
+
+[node name="Spell" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spell"]
+shape = SubResource("CircleShape2D_nbm0t")
+debug_color = Color(0.8515599, 0.37037644, 0.0854537, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="Spell"]
+z_index = -1
+scale = Vector2(1.62, 1.62)
+texture = ExtResource("2_awni6")
+
+[node name="Icon" type="Sprite2D" parent="."]
+z_index = -2
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_awni6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_qjd3f")
+}
+autoplay = "wave_animation"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_bauuf")
+volume_db = -5.098
+pitch_scale = 2.0
+autoplay = true
+
+[connection signal="body_entered" from="Spell" to="." method="_on_spell_body_entered"]

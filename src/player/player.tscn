@@ -1,0 +1,142 @@
+[gd_scene load_steps=18 format=3 uid="uid://d1bx36nqbmnaj"]
+
+[ext_resource type="Script" uid="uid://cgydqpgorlse2" path="res://src/player/player.gd" id="1_rxibo"]
+[ext_resource type="Script" uid="uid://0d1sbd7axcwp" path="res://src/player/spell_manager.gd" id="2_jiejy"]
+[ext_resource type="AudioStream" uid="uid://3bwn03iormp3" path="res://assets/metronom_kick.mp3" id="3_8ydov"]
+[ext_resource type="Texture2D" uid="uid://dcmnknkjyhujs" path="res://assets/player_head_128.png" id="3_jiejy"]
+[ext_resource type="Texture2D" uid="uid://bakeycjlnd36s" path="res://assets/player_body_idle.png" id="4_jiejy"]
+[ext_resource type="AudioStream" uid="uid://d1p47gfo4838w" path="res://assets/metronom_highhat.mp3" id="4_ylhto"]
+[ext_resource type="AudioStream" uid="uid://limkhcs6r7sv" path="res://assets/metronom_snare.mp3" id="5_cwolq"]
+[ext_resource type="Texture2D" uid="uid://2r05cqb2cq3d" path="res://assets/player_body_play.png" id="5_o822w"]
+[ext_resource type="PackedScene" uid="uid://bt6rwubumkst" path="res://src/ui/floating_text_manager.tscn" id="6_ylhto"]
+[ext_resource type="Texture2D" uid="uid://ctyyym1mt26mf" path="res://assets/player_head_damaged_128.png" id="7_o822w"]
+[ext_resource type="AudioStream" uid="uid://cgl8e6mmgna86" path="res://assets/player_damage.mp3" id="8_x42xx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x42xx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_jiejy")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_o822w")
+}],
+"loop": true,
+"name": &"play",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l271a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_o822w")
+}],
+"loop": true,
+"name": &"damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jiejy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o822w"]
+radius = 22.0
+height = 94.0
+
+[sub_resource type="Animation" id="Animation_o822w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HeadAnimated:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -29)]
+}
+
+[sub_resource type="Animation" id="Animation_jiejy"]
+resource_name = "head_bob"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HeadAnimated:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -24.403), Vector2(0, -24.403), Vector2(0, -33.658), Vector2(0, -33.658)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x42xx"]
+_data = {
+&"RESET": SubResource("Animation_o822w"),
+&"head_bob": SubResource("Animation_jiejy")
+}
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_rxibo")
+
+[node name="SpellManager" type="Node2D" parent="."]
+script = ExtResource("2_jiejy")
+
+[node name="MetronomKick" type="AudioStreamPlayer2D" parent="SpellManager"]
+stream = ExtResource("3_8ydov")
+volume_db = 9.087
+
+[node name="MetronomHighHat" type="AudioStreamPlayer2D" parent="SpellManager"]
+stream = ExtResource("4_ylhto")
+volume_db = 8.078
+
+[node name="MetronomSnare" type="AudioStreamPlayer2D" parent="SpellManager"]
+stream = ExtResource("5_cwolq")
+volume_db = 2.019
+
+[node name="FloatingTextManager" parent="SpellManager" instance=ExtResource("6_ylhto")]
+
+[node name="BodyAnimated" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+position = Vector2(2.22, 26.175)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_x42xx")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HeadAnimated" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+position = Vector2(0, -29)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_l271a")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_o822w")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_x42xx")
+}
+autoplay = "head_bob"
+
+[node name="AudioDamage" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_x42xx")

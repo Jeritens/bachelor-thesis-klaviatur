@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://dv6qhmxhbrn6w"]
+
+[ext_resource type="Script" uid="uid://cx3srv0j68dun" path="res://src/player/orb.gd" id="1_rnj8l"]
+[ext_resource type="Texture2D" uid="uid://cmxsgogbpqvs2" path="res://assets/spells/orb_icon.png" id="2_rnj8l"]
+[ext_resource type="AudioStream" uid="uid://xy2rhf72fx7" path="res://assets/orb.mp3" id="3_grm31"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u05ac"]
+radius = 17.0
+
+[node name="Orb" type="Node2D" groups=["spell"]]
+script = ExtResource("1_rnj8l")
+
+[node name="Spell" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spell"]
+shape = SubResource("CircleShape2D_u05ac")
+
+[node name="Sprite2D" type="Sprite2D" parent="Spell"]
+texture_filter = 2
+scale = Vector2(0.268, 0.268)
+texture = ExtResource("2_rnj8l")
+
+[node name="Icon" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+texture_filter = 2
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_rnj8l")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_grm31")
+pitch_scale = 2.06
+autoplay = true
+
+[connection signal="body_entered" from="Spell" to="." method="_on_spell_body_entered"]

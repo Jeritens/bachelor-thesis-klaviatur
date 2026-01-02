@@ -1,0 +1,262 @@
+godotMIDI:
+  type: Web
+  author: Godot Engine
+  url: 
+    value: https://docs.godotengine.org/en/stable/classes/class_inputeventmidi.htm
+    date: 2026-01-02
+  title: InputEventMIDI
+
+
+godotSpectrum:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://github.com/godotengine/godot-demo-projects/tree/4.2-31d1c0c/audio/spectrum
+    date: 2025-12-21
+  date: 2025
+  title: godot-demo-projects/audio/spectrum
+
+godotAudioEffects:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/tutorials/audio/audio_effects.html
+    date: 2025-12-21
+  title: Audio Effects
+
+godotAudioSpectrum:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/classes/class_audioeffectspectrumanalyzerinstance.html
+    date: 2025-12-21
+  title: AudioEffectSpectrumAnalyzerInstance
+
+godotMic:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/tutorials/audio/recording_with_microphone.html
+    date: 2025-12-21
+  title: Recording with microphone 
+
+godotDocs:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/index.html
+    date: 2026-01-02
+  title: Godot Docs
+
+godotIntro:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/about/introduction.html 
+    date: 2025-12-28
+  title: Introduction
+
+godotAutoload:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html
+    date: 2025-12-28
+  title: Singletons (Autoload) 
+
+godotConcepts:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/getting_started/introduction/key_concepts_overview.html
+    date: 2026-01-02
+  title: Overview of Godot's key concepts
+
+
+gdScript:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html
+    date: 2025-12-30
+  title: GDScript basics
+
+inputEventAction:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/classes/class_inputeventaction.html#class-inputeventaction 
+    date: 2026-01-02
+  title: InputEventAction
+
+collision:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html 
+    date: 2025-12-30
+  title: Physics introduction 
+
+godo-features:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/about/list_of_features.html#d-graphics
+    date: 2025-12-28
+  title: List of features
+
+
+rocksmith:
+  type: Web
+  author: Ubisoft Entertainment 
+  url:
+    value: https://www.ubisoft.com/de-de/game/rocksmith/plus 
+    date: 2025-12-14
+  title: Rocksmith+
+
+synthesia:
+  type: Web
+  author: Synthesia LLC
+  url:
+    value: https://synthesiagame.com/ 
+    date: 2025-12-14
+  title: Synthesia, Piano for Everyone
+
+guitarhero:
+  type: article
+  title: "Guitar Hero: Not Like Playing Guitar At All?"
+  author:
+    - Dominic Arsenault
+  date: 2008
+  journal:
+    name: "Loading… Journal of the Canadian Game Studies Association"
+    volume: 2
+    issue: 2
+  publisher: "Simon Fraser University"
+  url: 
+    value: https://journals.sfu.ca/loading/index.php/loading/article/view/51
+    date: 2025-12-14
+ 
+necrodancer:
+  type: Web
+  author: Gerstmann, Jeff 
+  url:
+    value: https://braceyourselfgames.com/crypt-of-the-necrodancer/
+    date: 2025-12-14
+  title: Crypt of the NecroDancer - Brace Yourself Games
+
+
+simply:
+  type: Web
+  author: Gerstmann, Jeff 
+  url:
+    value: https://www.hellosimply.com/simply-piano
+    date: 2025-12-14
+  title: Simply Piano | Feel the joy of playing piano
+
+gameification:
+  type: Web
+  author: Bundeszentrale für politische Bildung
+  url:
+    value: https://www.bpb.de/themen/kultur/digitale-spiele/504558/gamification-grundbegriffe-chancen-und-risiken/
+  date: 2025
+  title: "Gamification: Grundbegriffe, Chancen und Risiken"
+  
+musicbasics:
+  type: Web
+  author: Landesverband der Musikschulen Sachsen-Anhalt e.V.
+  url:
+    value: https://www.musikschulen-in-sachsen-anhalt.de/wp-content/uploads/2021/11/Leitfaden-Musiktheorie-fertig.pdf 
+    date: 2025-12-19
+  title: Musiktheorie
+
+keyboard:
+  type: Web
+  author: Wikimedia Commons
+  url:
+    value: https://upload.wikimedia.org/wikipedia/commons/3/3f/Piano_With_A_Major.png
+    date: 2025-12-19
+  title: Piano with A Major
+
+
+godotsave:
+  type: Web
+  author: Godot Engine
+  url:
+    value: https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html
+    date: 2025-12-30
+  title: Saving games
+  
+floatingtext:
+  type: Web
+  url:
+    value: https://kidscancode.org/godot_recipes/3.x/ui/floating_text/index.html
+    date: 2025-12-30
+  title: Floating Combat Text
+
+
+hmi:
+  type: article
+  title: Human-Computer Interaction Factors in Designing Educational Video Games
+  author:
+    - Andrew A Tawfik
+    - Joi L. Moore
+    - Zhenyu He
+    - Ngoc Vo
+  date: 2012-09-07 
+  journal:
+    name: Current Issues in Education
+    volume: 15
+    issue: 3
+  url: 
+    value: https://cie.asu.edu/ojs/index.php/cieatasu/article/view/987
+    date: 2025-12-28
+
+midi:
+  type: chapter
+  title: MIDI
+  author:
+    - D. Stotz
+  parent:
+    type: book
+    title: Computergestützte Audio- und Videotechnik
+    publisher: Springer
+    location: Berlin, Heidelberg
+  year: 2011
+
+
+implicit:
+  type: article
+  title: Implicit learning of artificial grammars
+  author:
+    - Arthur S. Reber
+  journal:
+    name: Journal of Verbal Learning and Verbal Behavior
+    volume: 6
+    issue: 6
+  year: 1967
+
+gamelearn:
+  type: Book
+  title: "Good Video Games and Good Learning: Collected Essays on Video Games, Learning and Literacy"
+  author: Gee James Paul
+  date: 2007
+  publisher: Peter Lang
+  location: New York
+  isbn: 978-0820497037
+  series: New Literacies and Digital Epistemologies
+  volume: 27
+
+fft:
+  type: article
+  title: Realtime musical applications using FFT based resynthesis
+  author: 
+    - Zack Settel
+    - Cort Lippe
+  date: 1994
+  page-range: 338-349
+  parent:
+    type: proceedings
+    title: Proceedings of the International Computer Music Conference
+    publisher: International Computer Music Association
+  

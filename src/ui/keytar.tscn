@@ -1,0 +1,381 @@
+[gd_scene load_steps=18 format=3 uid="uid://bdskwh2niseeb"]
+
+[ext_resource type="Texture2D" uid="uid://bqp4e4vjvf3kw" path="res://assets/ui_background.png" id="1_g6nlp"]
+[ext_resource type="Script" uid="uid://bgn4aq36cd7u7" path="res://src/ui/keytar.gd" id="1_x5gy1"]
+[ext_resource type="Texture2D" uid="uid://b5ful0fyp026f" path="res://assets/heart.png" id="2_x5gy1"]
+[ext_resource type="Script" uid="uid://b2de4jnpxju2q" path="res://src/ui/spell_chain.gd" id="3_r3mdd"]
+[ext_resource type="Texture2D" uid="uid://cmxsgogbpqvs2" path="res://assets/spells/orb_icon.png" id="4_0loht"]
+[ext_resource type="Texture2D" uid="uid://dapm0bly3vfs7" path="res://assets/spells/punch_icon.png" id="5_ov274"]
+[ext_resource type="Script" uid="uid://xusb5uk1e6k1" path="res://src/ui/spell_slot.gd" id="5_r3mdd"]
+[ext_resource type="Texture2D" uid="uid://d131qy0exujs7" path="res://assets/spells/beam_icon.png" id="6_67n15"]
+[ext_resource type="Texture2D" uid="uid://ct706u8f2ey84" path="res://assets/spells/wave_icon.png" id="7_0ro6b"]
+[ext_resource type="Texture2D" uid="uid://dxypgbfrsqn80" path="res://assets/spells/aoe_icon.png" id="8_67vm2"]
+[ext_resource type="Texture2D" uid="uid://ec025n7nhu3g" path="res://assets/spells/slo_icon.png" id="9_m1twk"]
+[ext_resource type="Texture2D" uid="uid://cklsop15asfh4" path="res://assets/spells/wall_icon.png" id="10_hdq3t"]
+[ext_resource type="Texture2D" uid="uid://bmurjulf71s3b" path="res://assets/ui_foreground.png" id="11_roi6v"]
+[ext_resource type="Texture2D" uid="uid://bm6yb3vcw3v14" path="res://assets/ui_keyboard_1.png" id="13_67n15"]
+[ext_resource type="Texture2D" uid="uid://igkkrsnra7m6" path="res://assets/ui_blink.png" id="14_0loht"]
+[ext_resource type="Texture2D" uid="uid://cnglaiw3ho6si" path="res://assets/ui_keyboard_2.png" id="14_0ro6b"]
+[ext_resource type="PackedScene" uid="uid://bjebkhwne3w3b" path="res://src/ui/keyboard.tscn" id="15_0ro6b"]
+
+[node name="Keytar" type="Control"]
+custom_minimum_size = Vector2(830, 149)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1090.0
+offset_bottom = -931.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x5gy1")
+
+[node name="Scale" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.7, 0.7)
+
+[node name="KeytarBackground" type="TextureRect" parent="Scale"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 1170.0
+offset_bottom = 214.0
+texture = ExtResource("1_g6nlp")
+metadata/_edit_lock_ = true
+
+[node name="Hearts" type="Control" parent="Scale"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Heart1" type="TextureRect" parent="Scale/Hearts"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 129.0
+offset_top = 151.0
+offset_right = 181.0
+offset_bottom = 204.0
+texture = ExtResource("2_x5gy1")
+
+[node name="Heart2" type="TextureRect" parent="Scale/Hearts"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 192.0
+offset_top = 150.0
+offset_right = 244.0
+offset_bottom = 203.0
+texture = ExtResource("2_x5gy1")
+
+[node name="Heart3" type="TextureRect" parent="Scale/Hearts"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 260.0
+offset_top = 151.0
+offset_right = 312.0
+offset_bottom = 204.0
+texture = ExtResource("2_x5gy1")
+
+[node name="SpellChain" type="Control" parent="Scale"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_r3mdd")
+
+[node name="SpellSlot1" type="Control" parent="Scale/SpellChain"]
+anchors_preset = 0
+offset_left = 482.85715
+offset_top = 44.285713
+offset_right = 534.8572
+offset_bottom = 96.28571
+script = ExtResource("5_r3mdd")
+
+[node name="Orb" type="TextureRect" parent="Scale/SpellChain/SpellSlot1"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_0loht")
+
+[node name="Punch" type="TextureRect" parent="Scale/SpellChain/SpellSlot1"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_ov274")
+
+[node name="Beam" type="TextureRect" parent="Scale/SpellChain/SpellSlot1"]
+visible = false
+layout_mode = 0
+offset_top = -1.9999999
+offset_right = 128.0
+offset_bottom = 126.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("6_67n15")
+
+[node name="Wave" type="TextureRect" parent="Scale/SpellChain/SpellSlot1"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_0ro6b")
+
+[node name="AoE" type="TextureRect" parent="Scale/SpellChain/SpellSlot1"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_67vm2")
+
+[node name="Slow" type="TextureRect" parent="Scale/SpellChain/SpellSlot1"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_m1twk")
+
+[node name="Wall" type="TextureRect" parent="Scale/SpellChain/SpellSlot1"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("10_hdq3t")
+
+[node name="SpellSlot2" type="Control" parent="Scale/SpellChain"]
+anchors_preset = 0
+offset_left = 608.5715
+offset_top = 40.0
+offset_right = 660.5715
+offset_bottom = 92.0
+script = ExtResource("5_r3mdd")
+
+[node name="Orb" type="TextureRect" parent="Scale/SpellChain/SpellSlot2"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_0loht")
+
+[node name="Punch" type="TextureRect" parent="Scale/SpellChain/SpellSlot2"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_ov274")
+
+[node name="Beam" type="TextureRect" parent="Scale/SpellChain/SpellSlot2"]
+visible = false
+layout_mode = 0
+offset_top = -1.9999999
+offset_right = 128.0
+offset_bottom = 126.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("6_67n15")
+
+[node name="Wave" type="TextureRect" parent="Scale/SpellChain/SpellSlot2"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_0ro6b")
+
+[node name="AoE" type="TextureRect" parent="Scale/SpellChain/SpellSlot2"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_67vm2")
+
+[node name="Slow" type="TextureRect" parent="Scale/SpellChain/SpellSlot2"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_m1twk")
+
+[node name="Wall" type="TextureRect" parent="Scale/SpellChain/SpellSlot2"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("10_hdq3t")
+
+[node name="SpellSlot3" type="Control" parent="Scale/SpellChain"]
+anchors_preset = 0
+offset_left = 735.71436
+offset_top = 37.142857
+offset_right = 787.71436
+offset_bottom = 89.14285
+script = ExtResource("5_r3mdd")
+
+[node name="Orb" type="TextureRect" parent="Scale/SpellChain/SpellSlot3"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_0loht")
+
+[node name="Punch" type="TextureRect" parent="Scale/SpellChain/SpellSlot3"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_ov274")
+
+[node name="Beam" type="TextureRect" parent="Scale/SpellChain/SpellSlot3"]
+visible = false
+layout_mode = 0
+offset_top = -1.9999999
+offset_right = 128.0
+offset_bottom = 126.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("6_67n15")
+
+[node name="Wave" type="TextureRect" parent="Scale/SpellChain/SpellSlot3"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_0ro6b")
+
+[node name="AoE" type="TextureRect" parent="Scale/SpellChain/SpellSlot3"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_67vm2")
+
+[node name="Slow" type="TextureRect" parent="Scale/SpellChain/SpellSlot3"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_m1twk")
+
+[node name="Wall" type="TextureRect" parent="Scale/SpellChain/SpellSlot3"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("10_hdq3t")
+
+[node name="SpellSlot4" type="Control" parent="Scale/SpellChain"]
+anchors_preset = 0
+offset_left = 867.1427
+offset_top = 35.71427
+offset_right = 919.1427
+offset_bottom = 87.71428
+script = ExtResource("5_r3mdd")
+
+[node name="Orb" type="TextureRect" parent="Scale/SpellChain/SpellSlot4"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_0loht")
+
+[node name="Punch" type="TextureRect" parent="Scale/SpellChain/SpellSlot4"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_ov274")
+
+[node name="Beam" type="TextureRect" parent="Scale/SpellChain/SpellSlot4"]
+visible = false
+layout_mode = 0
+offset_top = -1.9999999
+offset_right = 128.0
+offset_bottom = 126.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("6_67n15")
+
+[node name="Wave" type="TextureRect" parent="Scale/SpellChain/SpellSlot4"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_0ro6b")
+
+[node name="AoE" type="TextureRect" parent="Scale/SpellChain/SpellSlot4"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_67vm2")
+
+[node name="Slow" type="TextureRect" parent="Scale/SpellChain/SpellSlot4"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_m1twk")
+
+[node name="Wall" type="TextureRect" parent="Scale/SpellChain/SpellSlot4"]
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("10_hdq3t")
+
+[node name="Keyboard1" type="TextureRect" parent="Scale"]
+visible = false
+layout_mode = 0
+offset_top = -1.429
+offset_right = 1170.0
+offset_bottom = 212.571
+texture = ExtResource("13_67n15")
+
+[node name="Keyboard2" type="TextureRect" parent="Scale"]
+visible = false
+layout_mode = 0
+offset_top = -1.4285713
+offset_right = 1170.0
+offset_bottom = 212.57143
+texture = ExtResource("14_0ro6b")
+
+[node name="Keyboard" parent="Scale" instance=ExtResource("15_0ro6b")]
+layout_mode = 0
+offset_left = 399.99994
+offset_top = 134.28574
+offset_right = 649.99976
+offset_bottom = 234.28575
+scale = Vector2(2.28, 0.83)
+
+[node name="KeytarForeground" type="TextureRect" parent="Scale"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 1170.0
+offset_bottom = 214.0
+texture = ExtResource("11_roi6v")
+
+[node name="KeytarBlink" type="TextureRect" parent="Scale"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("14_0loht")

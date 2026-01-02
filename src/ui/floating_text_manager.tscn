@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bt6rwubumkst"]
+
+[ext_resource type="Script" uid="uid://dwsbmevr0shns" path="res://src/ui/floating_text_manager.gd" id="1_ct2ck"]
+
+[node name="FloatingTextManager" type="Node2D"]
+script = ExtResource("1_ct2ck")

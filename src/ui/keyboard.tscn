@@ -1,0 +1,228 @@
+[gd_scene load_steps=2 format=3 uid="uid://bjebkhwne3w3b"]
+
+[ext_resource type="Script" uid="uid://clbgriidywg0l" path="res://src/ui/keyboard.gd" id="1_3r7um"]
+
+[node name="Keyboard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -1.0
+offset_right = 250.0
+offset_bottom = 99.0
+script = ExtResource("1_3r7um")
+white_keys = Color(0.9239831, 0.92703265, 0.93536836, 1)
+black_keys = Color(0.1584723, 0.15847233, 0.1584723, 1)
+action_colors = Array[Color]([Color(0.2024799, 0.3306877, 0.73333466, 1), Color(0, 0.7019608, 0, 1), Color(0.92, 0.87522674, 0.24839999, 1), Color(0.99, 0.495, 0, 1), Color(0.92, 0.03680002, 0.19872008, 1), Color(0.3044091, 0.7630601, 0.7335201, 1), Color(0.50620854, 0.05467412, 0.6012691, 1)])
+
+[node name="Dummy1" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 100.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="CColor" type="ColorRect" parent="Dummy1"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 97.0
+
+[node name="Dummy2" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 220.0
+offset_right = 250.0
+offset_bottom = 100.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="CColor" type="ColorRect" parent="Dummy2"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 97.0
+
+[node name="C" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 26.555555
+offset_right = 56.555557
+offset_bottom = 100.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="CColor" type="ColorRect" parent="C"]
+layout_mode = 0
+offset_left = 3.4444447
+offset_top = 3.0
+offset_right = 27.444445
+offset_bottom = 97.0
+
+[node name="D" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 54.555557
+offset_right = 84.55556
+offset_bottom = 100.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="DColor" type="ColorRect" parent="D"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 97.0
+
+[node name="E" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 82.55556
+offset_right = 112.55556
+offset_bottom = 100.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="EColor" type="ColorRect" parent="E"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 97.0
+
+[node name="CSharp" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 44.555557
+offset_right = 64.55556
+offset_bottom = 60.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="CSharpColor" type="ColorRect" parent="CSharp"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 17.0
+offset_bottom = 57.0
+color = Color(0.37036446, 0.3703645, 0.37036446, 1)
+
+[node name="DSharp" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 73.55556
+offset_right = 93.55556
+offset_bottom = 60.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="DSharpColor" type="ColorRect" parent="DSharp"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 17.0
+offset_bottom = 57.0
+color = Color(0.37036446, 0.3703645, 0.37036446, 1)
+
+[node name="F" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 109.55556
+offset_right = 139.55556
+offset_bottom = 100.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="FColor" type="ColorRect" parent="F"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 97.0
+
+[node name="G" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 137.55556
+offset_right = 167.55556
+offset_bottom = 100.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="GColor" type="ColorRect" parent="G"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 97.0
+
+[node name="A" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 164.55556
+offset_right = 194.55556
+offset_bottom = 100.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="AColor" type="ColorRect" parent="A"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 97.0
+
+[node name="B" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 192.55556
+offset_right = 222.55556
+offset_bottom = 100.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="BColor" type="ColorRect" parent="B"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 97.0
+
+[node name="FSharp" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 128.55556
+offset_right = 148.55556
+offset_bottom = 60.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="FSharpColor" type="ColorRect" parent="FSharp"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 17.0
+offset_bottom = 57.0
+color = Color(0.37036446, 0.3703645, 0.37036446, 1)
+
+[node name="GSharp" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 156.55556
+offset_right = 176.55556
+offset_bottom = 60.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="GSharpColor" type="ColorRect" parent="GSharp"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 17.0
+offset_bottom = 57.0
+color = Color(0.37036446, 0.3703645, 0.37036446, 1)
+
+[node name="ASharp" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 184.55556
+offset_right = 204.55556
+offset_bottom = 60.0
+rotation = -0.15707964
+color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
+
+[node name="ASharpColor" type="ColorRect" parent="ASharp"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 17.0
+offset_bottom = 57.0
+color = Color(0.37036446, 0.3703645, 0.37036446, 1)

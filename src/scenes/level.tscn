@@ -1,0 +1,78 @@
+[gd_scene load_steps=19 format=3 uid="uid://65m8in0tb0in"]
+
+[ext_resource type="PackedScene" uid="uid://bwbxmkucqn4wd" path="res://src/enemy_spawner.tscn" id="1_5jxoh"]
+[ext_resource type="Script" uid="uid://bnje23nk5j6sa" path="res://src/scenes/level.gd" id="1_ikp8s"]
+[ext_resource type="PackedScene" uid="uid://d1bx36nqbmnaj" path="res://src/player/player.tscn" id="2_ikp8s"]
+[ext_resource type="PackedScene" uid="uid://7gmjsu6qhuu0" path="res://src/ui/ui.tscn" id="3_w1iog"]
+[ext_resource type="AudioStream" uid="uid://cg2tpo07374fy" path="res://assets/one.mp3" id="5_hkhm5"]
+[ext_resource type="AudioStream" uid="uid://b441gonft6v6v" path="res://assets/two.mp3" id="6_g7mpk"]
+[ext_resource type="AudioStream" uid="uid://f7j3425dhs6q" path="res://assets/three.mp3" id="7_g67j4"]
+[ext_resource type="AudioStream" uid="uid://hje6mjmtfqdc" path="res://assets/four.mp3" id="8_6nv3x"]
+[ext_resource type="AudioStream" uid="uid://c35gfsumf2gws" path="res://assets/drumsticks1.mp3" id="9_k7auq"]
+[ext_resource type="AudioStream" uid="uid://bstoev205p2p7" path="res://assets/drumsticks2.mp3" id="10_0kndr"]
+[ext_resource type="AudioStream" uid="uid://cleueo0ihctk7" path="res://assets/drumsticks3.mp3" id="11_3y2hn"]
+[ext_resource type="AudioStream" uid="uid://cshq47duvdb6m" path="res://assets/drumsticks4.mp3" id="12_ws5a7"]
+[ext_resource type="AudioStream" uid="uid://csbrwf5x41sjj" path="res://assets/game_start_voice_line.mp3" id="13_0kndr"]
+[ext_resource type="Texture2D" uid="uid://bwyyd2784eqgt" path="res://assets/level_background.png" id="14_3y2hn"]
+[ext_resource type="Texture2D" uid="uid://cny74ocbyedhw" path="res://assets/level_background_moon.png" id="14_u68jd"]
+[ext_resource type="Texture2D" uid="uid://df2k5071xkmj8" path="res://assets/level_background_clouds.png" id="15_cvmrh"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_k7auq"]
+playback_mode = 2
+streams_count = 4
+stream_0/stream = ExtResource("5_hkhm5")
+stream_1/stream = ExtResource("6_g7mpk")
+stream_2/stream = ExtResource("7_g67j4")
+stream_3/stream = ExtResource("8_6nv3x")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u68jd"]
+playback_mode = 1
+streams_count = 4
+stream_0/stream = ExtResource("9_k7auq")
+stream_1/stream = ExtResource("10_0kndr")
+stream_2/stream = ExtResource("11_3y2hn")
+stream_3/stream = ExtResource("12_ws5a7")
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_ikp8s")
+
+[node name="EnemySpawner" parent="." instance=ExtResource("1_5jxoh")]
+
+[node name="Player" parent="." instance=ExtResource("2_ikp8s")]
+position = Vector2(960, 540)
+
+[node name="AudioStartVoice" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_k7auq")
+volume_db = 10.097
+
+[node name="AudioStartDrumSticks" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_u68jd")
+
+[node name="AudioVoiceLine" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("13_0kndr")
+volume_db = 19.184
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" parent="CanvasLayer" instance=ExtResource("3_w1iog")]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxBackground"]
+z_index = -10
+position = Vector2(960, 540)
+texture = ExtResource("14_u68jd")
+
+[node name="Parallax2D" type="Parallax2D" parent="ParallaxBackground"]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(-10, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D"]
+z_index = -10
+position = Vector2(960, 540)
+texture = ExtResource("15_cvmrh")
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground"]
+z_index = -10
+position = Vector2(960, 540)
+texture = ExtResource("14_3y2hn")
