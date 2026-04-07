@@ -20,6 +20,7 @@ A rhythm based spell casting survival game played on a piano.
 
 ## HUD
 ![HUD](./docs/thesis/HUD.png)
+
 a cute keytar, showing the current scale, lifes, and current spellchain
 
 This project is the result of my Bachelor Thesis.
